@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="robots" content="noindex, follow" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070d1f'/%3E%3Cpath d='M26 18l22 14-22 14z' fill='%23d4af37'/%3E%3C/svg%3E" />
+<title>Página não encontrada — NBPlay</title>
+<style>
+  *{box-sizing:border-box}
+  body{
+    margin:0;min-height:100svh;display:grid;place-items:center;padding:1.25rem;
+    font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#f4f6fd;
+    background:
+      radial-gradient(760px 420px at 85% -80px, rgba(212,175,55,.16), transparent 60%),
+      radial-gradient(900px 560px at -10% 10%, rgba(28,58,140,.38), transparent 60%),
+      linear-gradient(180deg,#070d1f,#04060d 420px);
+  }
+  main{width:min(100%,560px);text-align:center;padding:clamp(1.5rem,6vw,3rem);border:1px solid rgba(212,175,55,.24);border-radius:22px;background:rgba(11,21,46,.82);box-shadow:0 24px 60px rgba(0,0,0,.45)}
+  .mark{width:58px;height:58px;margin:0 auto 1.1rem;display:grid;place-items:center;border-radius:16px;background:#070d1f;border:1px solid rgba(212,175,55,.35);color:#d4af37;font-size:1.7rem;line-height:1}
+  .code{margin:0 0 .35rem;color:#f0d98c;font-weight:800;letter-spacing:.14em}
+  h1{margin:0 0 .8rem;font-size:clamp(1.8rem,7vw,2.6rem);line-height:1.12}
+  p{margin:0 auto 1.6rem;color:#aab6d3;line-height:1.6;max-width:42ch}
+  a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:.8rem 1.35rem;border-radius:999px;background:linear-gradient(135deg,#f0d98c,#d4af37);color:#171106;font-weight:800;text-decoration:none}
+  a:focus-visible{outline:3px solid #f0d98c;outline-offset:3px}
+</style>
+</head>
+<body>
+<main>
+  <div class="mark" aria-hidden="true">▶</div>
+  <p class="code">ERRO 404</p>
+  <h1>Esta página não foi encontrada</h1>
+  <p>O endereço pode ter mudado ou não existe. Volte para a página inicial da NBPlay para ver planos, serviços e suporte.</p>
+  <a id="homeLink" href="./">Voltar para a NBPlay</a>
+</main>
+<script>
+(function(){
+  var link = document.getElementById("homeLink");
+  if(/\.github\.io$/i.test(window.location.hostname)){
+    var parts = window.location.pathname.split("/").filter(Boolean);
+    if(parts.length) link.href = "/" + parts[0] + "/";
+  }else{
+    link.href = "/";
+  }
+})();
+</script>
+</body>
+</html>
