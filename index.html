@@ -2792,7 +2792,7 @@
   var ADMIN_TOKEN_KEY = "nbplay_admin_token_v2";
   var adminToken = "";
   try{ adminToken = sessionStorage.getItem(ADMIN_TOKEN_KEY) || ""; }catch(e){}
-  function adminApi(payload){
+  function adminApi(payload, retried){
     return fetch(ADMIN_API, {
       method:"POST",
       headers:{"Content-Type":"application/json"},
@@ -2802,6 +2802,13 @@
         data._status = response.status;
         return data;
       });
+    }).catch(function(error){
+      var safeRetry = ["status","session","get_config","login","logout"].indexOf(payload.action) >= 0;
+      if(safeRetry && !retried){
+        return new Promise(function(resolve){ setTimeout(resolve, 900); })
+          .then(function(){ return adminApi(payload, true); });
+      }
+      throw error;
     });
   }
   function setAdminToken(token){
