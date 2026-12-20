@@ -4,6 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://sjadsavlzitrobfqvpzi.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070d1f'/%3E%3Cpath d='M26 18l22 14-22 14z' fill='%23d4af37'/%3E%3C/svg%3E" />
 <title>NBPlay — Filmes, séries e futebol na Smart TV | Instalação e suporte</title>
 <meta name="description" content="Quer assistir a filmes e séries na Smart TV ou saber onde assistir ao futebol nos seus aplicativos oficiais? A NBPlay instala, configura e dá suporte em Smart TV, TV Box, celular, tablet, notebook e PC. Planos de suporte a partir de R$ 30/mês. Consulte serviços no WhatsApp (68) 99907-7685." />
@@ -1942,66 +1943,56 @@
   </div>
 </div>
 
-<!-- TRAVA LOCAL DO ADMIN -->
+<!-- LOGIN DO ADMIN NO SERVIDOR -->
 <div class="modal" id="adminLockModal" role="dialog" aria-modal="true" aria-labelledby="adminLockTitle" aria-describedby="adminLockDesc" hidden>
   <div class="modal-box lock-box" id="adminLockBox">
     <div class="modal-head">
-      <h2 id="adminLockTitle">Criar senha do Admin</h2>
+      <h2 id="adminLockTitle">Admin bloqueado</h2>
       <button class="icon-btn" data-close-admin-lock type="button" aria-label="Fechar e voltar à loja">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
       </button>
     </div>
     <div class="modal-body">
       <div class="lock-intro">
-        <span class="lock-emblem" aria-hidden="true">
-          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="9.5" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/><circle cx="12" cy="15.2" r="1.6" fill="currentColor" stroke="none"/></svg>
-        </span>
-        <p id="adminLockDesc">Defina agora a senha que vai proteger o painel administrativo neste aparelho.</p>
+        <span class="lock-emblem" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="9.5" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/><circle cx="12" cy="15.2" r="1.6" fill="currentColor" stroke="none"/></svg></span>
+        <p id="adminLockDesc">Digite a senha do proprietário para abrir o painel administrativo.</p>
       </div>
-
-      <form class="lock-form" id="adminLockCreateForm" novalidate>
-        <div class="field">
-          <label for="lockNewPassword">Nova senha do Admin</label>
-          <div class="pw-wrap">
-            <input id="lockNewPassword" type="password" aria-label="Nova senha do Admin" autocomplete="new-password" minlength="8" aria-describedby="lockNewHint lockStrength" />
-            <button class="pw-toggle" type="button" data-pw-toggle="lockNewPassword" aria-pressed="false" aria-label="Mostrar senha">Mostrar</button>
-          </div>
-          <small id="lockNewHint">Mínimo de 8 caracteres. Use uma senha diferente das que você usa em outros serviços e não compartilhe com ninguém.</small>
-          <small id="lockStrength" aria-live="polite"></small>
-        </div>
-        <div class="field">
-          <label for="lockConfirmPassword">Confirmar a nova senha</label>
-          <div class="pw-wrap">
-            <input id="lockConfirmPassword" type="password" aria-label="Confirmar a nova senha" autocomplete="new-password" minlength="8" />
-            <button class="pw-toggle" type="button" data-pw-toggle="lockConfirmPassword" aria-pressed="false" aria-label="Mostrar senha">Mostrar</button>
-          </div>
-        </div>
-        <p class="lock-error" id="lockCreateError" role="alert" hidden></p>
-        <div class="lock-warning">
-          <p><strong>Trava local deste aparelho e navegador.</strong> Ela impede a abertura casual do Admin aqui, mas não é login de servidor e não protege outros aparelhos.</p>
-          <p>Se você limpar os dados do site neste navegador, a trava e as configurações locais do Admin são removidas. Por isso, depois de editar, use <strong>Exportar JSON</strong> para guardar uma cópia da configuração. Guarde bem a senha: sem ela, só limpando os dados do site para recomeçar.</p>
-        </div>
-        <div class="lock-actions">
-          <button class="btn btn-gold" id="lockCreateSubmit" type="submit">Criar senha e abrir Admin</button>
-          <button class="btn btn-ghost" type="button" data-close-admin-lock>Cancelar</button>
-        </div>
-      </form>
-
-      <form class="lock-form" id="adminLockUnlockForm" novalidate hidden>
+      <form class="lock-form" id="adminLockUnlockForm" novalidate>
         <div class="field">
           <label for="lockPassword">Senha do Admin</label>
           <div class="pw-wrap">
-            <input id="lockPassword" type="password" aria-label="Senha do Admin" autocomplete="current-password" aria-describedby="lockUnlockHint" />
+            <input id="lockPassword" type="password" aria-label="Senha do Admin" autocomplete="current-password" />
             <button class="pw-toggle" type="button" data-pw-toggle="lockPassword" aria-pressed="false" aria-label="Mostrar senha">Mostrar</button>
           </div>
-          <small id="lockUnlockHint">O desbloqueio vale só até você recarregar a página ou bloquear o Admin.</small>
+          <small>A senha é conferida no servidor, em qualquer aparelho. Visitantes não podem criar senha nem alterar a loja.</small>
         </div>
         <p class="lock-error" id="lockUnlockError" role="alert" hidden></p>
         <div class="lock-actions">
-          <button class="btn btn-gold" id="lockUnlockSubmit" type="submit">Desbloquear Admin</button>
+          <button class="btn btn-gold" id="lockUnlockSubmit" type="submit">Entrar no Admin</button>
           <button class="btn btn-ghost" type="button" data-close-admin-lock>Cancelar</button>
         </div>
-        <p class="lock-footnote">Esqueceu a senha? Como esta é uma trava local, não há recuperação por e-mail. Limpar os dados do site neste navegador remove a trava — e também as configurações locais do Admin salvas aqui.</p>
+        <button class="linklike" id="showAdminSetup" type="button" hidden>Sou o proprietário e vou ativar o Admin</button>
+      </form>
+      <form class="lock-form" id="adminSetupForm" novalidate hidden>
+        <div class="lock-warning"><p><strong>Ativação única do proprietário.</strong> Informe o código de ativação cadastrado por você nas Secrets do Supabase e crie sua senha. Sem esse código, ninguém consegue cadastrar senha.</p></div>
+        <div class="field">
+          <label for="setupCode">Código de ativação do Supabase</label>
+          <div class="pw-wrap"><input id="setupCode" type="password" autocomplete="one-time-code" /><button class="pw-toggle" type="button" data-pw-toggle="setupCode" aria-pressed="false" aria-label="Mostrar código">Mostrar</button></div>
+        </div>
+        <div class="field">
+          <label for="lockNewPassword">Criar senha do Admin</label>
+          <div class="pw-wrap"><input id="lockNewPassword" type="password" autocomplete="new-password" minlength="8" /><button class="pw-toggle" type="button" data-pw-toggle="lockNewPassword" aria-pressed="false" aria-label="Mostrar senha">Mostrar</button></div>
+          <small>Mínimo de 8 caracteres. Não use a senha que foi exposta em conversa; crie uma nova e diferente.</small>
+        </div>
+        <div class="field">
+          <label for="lockConfirmPassword">Confirmar a senha</label>
+          <div class="pw-wrap"><input id="lockConfirmPassword" type="password" autocomplete="new-password" minlength="8" /><button class="pw-toggle" type="button" data-pw-toggle="lockConfirmPassword" aria-pressed="false" aria-label="Mostrar senha">Mostrar</button></div>
+        </div>
+        <p class="lock-error" id="lockCreateError" role="alert" hidden></p>
+        <div class="lock-actions">
+          <button class="btn btn-gold" id="lockCreateSubmit" type="submit">Ativar e entrar no Admin</button>
+          <button class="btn btn-ghost" type="button" data-close-admin-lock>Cancelar</button>
+        </div>
       </form>
     </div>
   </div>
@@ -2018,8 +2009,8 @@
     </div>
     <div class="modal-body">
       <div class="admin-note">
-        <p><strong>Configuração desta versão pública.</strong> As alterações são salvas neste navegador e valem para esta cópia da loja. Elas <strong>não são publicadas automaticamente</strong> para todos os visitantes.</p>
-        <p>Use <strong>Exportar JSON</strong> para guardar a configuração e aplicá-la na publicação definitiva. A senha do Admin é uma <strong>trava local deste aparelho/navegador</strong>: o JSON exportado nunca inclui senha, hash ou salt, e importar um JSON não altera a sua senha.</p>
+        <p><strong>Configuração salva no servidor.</strong> Ao tocar em Salvar alterações, os textos, serviços e preços passam a valer para os visitantes da loja.</p>
+        <p>O acesso é conferido no servidor em qualquer aparelho. O JSON exportado é só uma cópia da configuração e nunca inclui senha.</p>
       </div>
 
       <h3>Segurança do Admin</h3>
@@ -2028,7 +2019,7 @@
 
         <div id="adminSecurityActive">
           <div class="admin-actions">
-            <button class="btn btn-gold btn-small" id="adminLockNow" type="button">Bloquear Admin</button>
+            <button class="btn btn-gold btn-small" id="adminLockNow" type="button">Sair e bloquear Admin</button>
           </div>
           <hr class="security-divider" />
           <h4>Trocar senha</h4>
@@ -2060,52 +2051,6 @@
             <p class="lock-error" id="changePasswordError" role="alert" hidden></p>
             <div class="admin-actions">
               <button class="btn btn-gold btn-small" id="changePasswordSubmit" type="submit">Trocar senha</button>
-            </div>
-          </form>
-          <hr class="security-divider" />
-          <h4>Remover trava</h4>
-          <form class="security-form" id="adminRemoveLockForm" novalidate>
-            <div class="field">
-              <label for="removeCurrentPassword">Senha atual</label>
-              <div class="pw-wrap">
-                <input id="removeCurrentPassword" type="password" aria-label="Senha atual" autocomplete="current-password" />
-                <button class="pw-toggle" type="button" data-pw-toggle="removeCurrentPassword" aria-pressed="false" aria-label="Mostrar senha">Mostrar</button>
-              </div>
-            </div>
-            <label class="check-item accept-item">
-              <input type="checkbox" id="removeLockConfirm" />
-              <span>Entendo que, sem a trava, qualquer pessoa com acesso a este aparelho/navegador poderá abrir o Admin.</span>
-            </label>
-            <p class="lock-error" id="removeLockError" role="alert" hidden></p>
-            <div class="admin-actions">
-              <button class="btn btn-danger btn-small" id="removeLockSubmit" type="submit">Remover trava deste navegador</button>
-            </div>
-          </form>
-        </div>
-
-        <div id="adminSecurityInactive" hidden>
-          <p style="color:var(--muted);font-size:.94rem">Crie uma senha para voltar a proteger o Admin neste aparelho. Ela vale só para este navegador e nunca entra no JSON exportado.</p>
-          <form class="security-form" id="adminCreateLockForm" novalidate>
-            <div class="form-grid">
-              <div class="field">
-                <label for="inlineNewPassword">Nova senha do Admin</label>
-                <div class="pw-wrap">
-                  <input id="inlineNewPassword" type="password" aria-label="Nova senha do Admin" autocomplete="new-password" minlength="8" aria-describedby="inlineNewHint" />
-                  <button class="pw-toggle" type="button" data-pw-toggle="inlineNewPassword" aria-pressed="false" aria-label="Mostrar senha">Mostrar</button>
-                </div>
-                <small id="inlineNewHint">Mínimo de 8 caracteres, diferente de outros serviços.</small>
-              </div>
-              <div class="field">
-                <label for="inlineConfirmPassword">Confirmar nova senha</label>
-                <div class="pw-wrap">
-                  <input id="inlineConfirmPassword" type="password" aria-label="Confirmar nova senha" autocomplete="new-password" minlength="8" />
-                  <button class="pw-toggle" type="button" data-pw-toggle="inlineConfirmPassword" aria-pressed="false" aria-label="Mostrar senha">Mostrar</button>
-                </div>
-              </div>
-            </div>
-            <p class="lock-error" id="inlineCreateError" role="alert" hidden></p>
-            <div class="admin-actions">
-              <button class="btn btn-gold btn-small" id="inlineCreateSubmit" type="submit">Ativar trava com esta senha</button>
             </div>
           </form>
         </div>
@@ -2299,16 +2244,11 @@
 
   function loadConfig(){
     try{
-      var raw = localStorage.getItem(CONFIG_KEY);
-      if(raw){
-        var cfg = sanitizeConfig(JSON.parse(raw));
-        if(cfg) return cfg;
-      }
+      localStorage.removeItem(CONFIG_KEY);
+      localStorage.removeItem("nbplay_admin_lock_v1");
+      localStorage.removeItem("nbplay_admin_lock_state_v1");
     }catch(e){}
     return clone(DEFAULT_CONFIG);
-  }
-  function saveConfig(){
-    try{ localStorage.setItem(CONFIG_KEY, JSON.stringify(config)); }catch(e){}
   }
   function loadCart(){
     try{
@@ -2750,7 +2690,7 @@
       body:
         "<p>Este site não exige cadastro e não processa pagamentos. Ao montar um pedido e finalizar pelo WhatsApp, as informações que você envia na conversa (como nome, aparelho e serviço desejado) são usadas apenas para o atendimento e a execução do serviço solicitado.</p>" +
         "<h3>Dados no seu navegador</h3>" +
-        "<p>O pedido em andamento, o rascunho do cadastro de revendedor e eventuais ajustes de configuração feitos no painel administrativo local ficam salvos apenas no seu navegador, no seu aparelho. A trava do Admin guarda somente um hash com salt da senha definida pelo administrador neste navegador — nunca a senha em texto puro — e esse hash não entra no JSON de configuração exportado. Você pode apagar esses dados limpando os dados de navegação do site.</p>" +
+        "<p>O pedido em andamento, o rascunho do cadastro de revendedor e a configuração publicada pelo painel administrativo fica salva no servidor. A senha do Admin é conferida no servidor e guardada somente como hash com salt — nunca em texto puro — e não entra no JSON de configuração exportado. Você pode apagar esses dados limpando os dados de navegação do site.</p>" +
         "<h3>Compartilhamento</h3>" +
         "<p>Não vendemos nem compartilhamos seus dados com terceiros para fins de marketing. Senhas das suas contas de aplicativos nunca devem ser enviadas por mensagem; quando um acesso for necessário, combinamos a forma segura de você mesmo digitar suas credenciais no seu aparelho.</p>" +
         "<p>Dúvidas sobre privacidade podem ser enviadas pelo WhatsApp <span class=\"whats-display\">(68) 99907-7685</span>.</p>"
@@ -2845,81 +2785,31 @@
     $("#adminPartnerConditions").value = config.partnerConditions;
   }
 
-  /* ---------- Trava local do Admin ----------
-     Sem senha padrão: quem define é o dono, na primeira abertura.
-     Guardamos só hash PBKDF2-SHA256 com salt aleatório (Web Crypto),
-     nunca a senha em texto puro, nunca no JSON exportado.
-     O desbloqueio vive só em memória: recarregar pede a senha de novo. */
-  var ADMIN_LOCK_KEY = "nbplay_admin_lock_v1";
-  var ADMIN_LOCK_STATE_KEY = "nbplay_admin_lock_state_v1";
-  var ADMIN_LOCK_ITERATIONS = 120000;
-  var adminUnlocked = false;
-  var lockWaitTimer = null;
-
-  function cryptoAvailable(){
-    return !!(window.crypto && window.crypto.subtle &&
-      window.crypto.getRandomValues && window.TextEncoder);
+  /* ---------- Admin autenticado no servidor ----------
+     Nenhuma senha/hash fica no site. O servidor guarda PBKDF2 com salt,
+     sessões expiradas por hash, bloqueio após tentativas e a configuração. */
+  var ADMIN_API = "https://sjadsavlzitrobfqvpzi.supabase.co/functions/v1/nbplay-admin";
+  var ADMIN_TOKEN_KEY = "nbplay_admin_token_v2";
+  var adminToken = "";
+  try{ adminToken = sessionStorage.getItem(ADMIN_TOKEN_KEY) || ""; }catch(e){}
+  function adminApi(payload){
+    return fetch(ADMIN_API, {
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify(payload)
+    }).then(function(response){
+      return response.json().catch(function(){ return {}; }).then(function(data){
+        data._status = response.status;
+        return data;
+      });
+    });
   }
-  function bytesToB64(bytes){
-    var bin = "";
-    bytes.forEach(function(b){ bin += String.fromCharCode(b); });
-    return window.btoa(bin);
-  }
-  function b64ToBytes(b64){
-    var bin = window.atob(String(b64 || ""));
-    var out = new Uint8Array(bin.length);
-    for(var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
-    return out;
-  }
-  function loadAdminLock(){
+  function setAdminToken(token){
+    adminToken = token || "";
     try{
-      var raw = localStorage.getItem(ADMIN_LOCK_KEY);
-      if(!raw) return null;
-      var rec = JSON.parse(raw);
-      if(!rec || typeof rec.salt !== "string" || typeof rec.hash !== "string") return null;
-      var iter = parseInt(rec.iter, 10);
-      if(!(iter >= 10000 && iter <= 600000)) return null;
-      rec.iter = iter;
-      rec.fails = parseInt(rec.fails, 10) || 0;
-      rec.lockUntil = Number(rec.lockUntil) || 0;
-      return rec;
-    }catch(e){ return null; }
-  }
-  function saveAdminLock(rec){
-    try{ localStorage.setItem(ADMIN_LOCK_KEY, JSON.stringify(rec)); }catch(e){}
-  }
-  function deriveAdminHash(password, saltBytes, iterations){
-    return window.crypto.subtle.importKey(
-      "raw", new TextEncoder().encode(password), "PBKDF2", false, ["deriveBits"]
-    ).then(function(key){
-      return window.crypto.subtle.deriveBits(
-        {name:"PBKDF2", salt:saltBytes, iterations:iterations, hash:"SHA-256"}, key, 256);
-    }).then(function(bits){ return new Uint8Array(bits); });
-  }
-  function createAdminLockRecord(password){
-    var salt = new Uint8Array(16);
-    window.crypto.getRandomValues(salt);
-    return deriveAdminHash(password, salt, ADMIN_LOCK_ITERATIONS).then(function(hash){
-      var rec = {
-        v: 1, algo: "PBKDF2-SHA256", iter: ADMIN_LOCK_ITERATIONS,
-        salt: bytesToB64(salt), hash: bytesToB64(hash),
-        fails: 0, lockUntil: 0, createdAt: new Date().toISOString()
-      };
-      saveAdminLock(rec);
-      try{ localStorage.removeItem(ADMIN_LOCK_STATE_KEY); }catch(e){}
-      return rec;
-    });
-  }
-  function verifyAdminPassword(password){
-    var rec = loadAdminLock();
-    if(!rec) return Promise.resolve(false);
-    return deriveAdminHash(password, b64ToBytes(rec.salt), rec.iter).then(function(hash){
-      var expected = b64ToBytes(rec.hash);
-      if(hash.length !== expected.length) return false;
-      var diff = 0;
-      for(var i = 0; i < hash.length; i++) diff |= hash[i] ^ expected[i];
-      return diff === 0;
-    });
+      if(adminToken) sessionStorage.setItem(ADMIN_TOKEN_KEY, adminToken);
+      else sessionStorage.removeItem(ADMIN_TOKEN_KEY);
+    }catch(e){}
   }
   function validateNewAdminPassword(password, confirmation){
     if(!password || password.length < 8) return "Use uma senha com pelo menos 8 caracteres.";
@@ -2944,117 +2834,49 @@
       btn.setAttribute("aria-label", "Mostrar senha");
     });
   }
-  function cryptoUnavailableMessage(){
-    return "Este navegador não oferece criptografia segura (Web Crypto), então a trava não pode ser criada nem verificada aqui. Abra o site em um navegador atualizado, pelo endereço seguro (HTTPS). Nenhuma senha padrão foi liberada.";
-  }
   function shakeLockBox(){
     var box = $("#adminLockBox");
     box.classList.remove("shake");
     void box.offsetWidth;
     box.classList.add("shake");
   }
-  function lockWaitRemainingMs(){
-    var rec = loadAdminLock();
-    if(!rec) return 0;
-    return Math.max(0, rec.lockUntil - Date.now());
-  }
-  function updateUnlockWait(){
-    var submit = $("#lockUnlockSubmit");
-    var remaining = lockWaitRemainingMs();
-    if(remaining > 0){
-      var secs = Math.ceil(remaining / 1000);
-      /* Botão continua clicável: a espera é conferida no envio, assim um
-         temporizador pausado pelo navegador nunca trava o dono. */
-      submit.disabled = false;
-      submit.setAttribute("aria-disabled", "true");
-      submit.textContent = "Aguarde " + secs + "s para tentar de novo";
-      setFormError("lockUnlockError",
-        "Senha incorreta. Por segurança, aguarde " + secs + (secs === 1 ? " segundo" : " segundos") + " antes de tentar novamente.");
-      if(!lockWaitTimer){
-        lockWaitTimer = setInterval(function(){
-          if(lockWaitRemainingMs() <= 0){
-            clearInterval(lockWaitTimer);
-            lockWaitTimer = null;
-            submit.disabled = false;
-            submit.removeAttribute("aria-disabled");
-            submit.textContent = "Desbloquear Admin";
-            setFormError("lockUnlockError", "Você já pode tentar de novo.");
-            var input = $("#lockPassword");
-            if($("#adminLockModal").classList.contains("open")) input.focus();
-          }else{
-            updateUnlockWait();
-          }
-        }, 500);
-      }
-    }else{
-      if(submit.getAttribute("aria-disabled") === "true") setFormError("lockUnlockError", "Você já pode tentar de novo.");
-      submit.disabled = false;
-      submit.removeAttribute("aria-disabled");
-      submit.textContent = "Desbloquear Admin";
-    }
-  }
-  function showAdminLock(mode){
-    var create = mode === "create";
-    $("#adminLockTitle").textContent = create ? "Criar senha do Admin" : "Admin bloqueado";
-    $("#adminLockDesc").textContent = create
-      ? "Defina agora a senha que vai proteger o painel administrativo neste aparelho."
-      : "Digite a senha definida neste aparelho para abrir o painel administrativo.";
-    $("#adminLockCreateForm").hidden = !create;
-    $("#adminLockUnlockForm").hidden = create;
+  function showAdminLock(configured){
+    $("#adminLockTitle").textContent = configured ? "Admin bloqueado" : "Admin ainda não ativado";
+    $("#adminLockDesc").textContent = configured
+      ? "Digite a senha do proprietário para abrir o painel administrativo."
+      : "O painel está bloqueado até o proprietário ativar o acesso com o código cadastrado no Supabase.";
+    $("#adminLockUnlockForm").hidden = !configured;
+    $("#adminSetupForm").hidden = true;
+    $("#showAdminSetup").hidden = configured;
     resetPasswordFields($("#adminLockModal"));
     setFormError("lockCreateError", "");
     setFormError("lockUnlockError", "");
-    $("#lockStrength").textContent = "";
-    var createSubmit = $("#lockCreateSubmit");
-    var unlockSubmit = $("#lockUnlockSubmit");
-    createSubmit.disabled = false;
-    createSubmit.textContent = "Criar senha e abrir Admin";
-    unlockSubmit.disabled = false;
-    unlockSubmit.removeAttribute("aria-disabled");
-    unlockSubmit.textContent = "Desbloquear Admin";
-    if(!cryptoAvailable()){
-      setFormError(create ? "lockCreateError" : "lockUnlockError", cryptoUnavailableMessage());
-      (create ? createSubmit : unlockSubmit).disabled = true;
-    }
-    openModal("#adminLockModal", create ? "#lockNewPassword" : "#lockPassword");
-    if(!create && cryptoAvailable()) updateUnlockWait();
+    $("#lockUnlockSubmit").disabled = false;
+    $("#lockUnlockSubmit").textContent = "Entrar no Admin";
+    $("#lockCreateSubmit").disabled = false;
+    $("#lockCreateSubmit").textContent = "Ativar e entrar no Admin";
+    openModal("#adminLockModal", configured ? "#lockPassword" : "#showAdminSetup");
   }
   function closeAdminLock(){
-    if(lockWaitTimer){ clearInterval(lockWaitTimer); lockWaitTimer = null; }
     resetPasswordFields($("#adminLockModal"));
     closeModal("#adminLockModal");
   }
   function enterAdminFromLock(message){
-    if(lockWaitTimer){ clearInterval(lockWaitTimer); lockWaitTimer = null; }
     resetPasswordFields($("#adminLockModal"));
     closeModal("#adminLockModal", true);
     openAdminPanel(true);
     if(message) toast(message);
   }
   function renderAdminSecurity(){
-    var rec = loadAdminLock();
-    var status = $("#adminLockStatus");
-    $("#adminSecurityActive").hidden = !rec;
-    $("#adminSecurityInactive").hidden = !!rec;
-    if(rec){
-      status.innerHTML = '<span class="status-pill">Trava ativa</span>' +
-        "Senha definida neste navegador. O desbloqueio vale só até recarregar a página ou tocar em Bloquear Admin.";
-    }else{
-      status.innerHTML = '<span class="status-pill off">Trava desativada</span>' +
-        "Este navegador está sem senha no Admin. Crie uma para proteger o painel neste aparelho.";
-    }
+    $("#adminLockStatus").innerHTML = '<span class="status-pill">Login no servidor ativo</span>' +
+      "Somente a senha do proprietário abre este painel, em qualquer aparelho. A sessão expira e pode ser encerrada ao sair.";
     resetPasswordFields($("#adminModal"));
-    var confirmBox = $("#removeLockConfirm");
-    if(confirmBox) confirmBox.checked = false;
     setFormError("changePasswordError", "");
-    setFormError("removeLockError", "");
-    setFormError("inlineCreateError", "");
   }
   function openAdminPanel(keepFocus){
     adminDraft = clone(config);
     restoreArmed = false;
-    var restoreBtn = $("#adminRestore");
-    restoreBtn.textContent = "Restaurar padrão";
+    $("#adminRestore").textContent = "Restaurar padrão";
     fillAdminChrome();
     $("#adminJson").value = "";
     renderAdminItems();
@@ -3062,28 +2884,48 @@
     openModal("#adminModal", null, keepFocus);
   }
   function openAdmin(){
-    var rec = loadAdminLock();
-    if(rec && !adminUnlocked){ showAdminLock("unlock"); return; }
-    if(!rec && !adminUnlocked){
-      var removed = false;
-      try{ removed = localStorage.getItem(ADMIN_LOCK_STATE_KEY) === "removed"; }catch(e){}
-      if(!removed){ showAdminLock("create"); return; }
-      adminUnlocked = true;
-    }
-    openAdminPanel(false);
+    var check = adminToken
+      ? adminApi({action:"session", token:adminToken})
+      : Promise.resolve({ok:false});
+    check.then(function(session){
+      if(session && session.ok){ openAdminPanel(false); return null; }
+      setAdminToken("");
+      return adminApi({action:"status"}).then(function(status){
+        showAdminLock(!!(status && status.configured));
+      });
+    }).catch(function(){
+      showAdminLock(true);
+      setFormError("lockUnlockError", "Não foi possível falar com o servidor de segurança. Confira a internet e tente de novo.");
+    });
   }
   function adminGuard(){
-    if(loadAdminLock() && !adminUnlocked){
+    if(!adminToken){
       closeModal("#adminModal", true);
-      showAdminLock("unlock");
+      openAdmin();
       return false;
     }
     return true;
   }
+  function saveConfigToServer(cfg){
+    return adminApi({action:"save_config", token:adminToken, config:cfg}).then(function(result){
+      if(!result || !result.ok){
+        if(result && result.error === "unauthorized") setAdminToken("");
+        throw new Error((result && result.error) || "save_failed");
+      }
+      return sanitizeConfig(result.config) || cfg;
+    });
+  }
+  function loadConfigFromServer(){
+    return adminApi({action:"get_config"}).then(function(result){
+      if(result && result.ok && result.config){
+        var cfg = sanitizeConfig(result.config);
+        if(cfg) applyConfig(cfg, "");
+      }
+    }).catch(function(){});
+  }
 
   function applyConfig(cfg, msg){
     config = cfg;
-    saveConfig();
     Object.keys(cart).forEach(function(id){ if(!itemById(id)) delete cart[id]; });
     saveCart();
     renderChrome(); renderPlans(); renderCatalog();
@@ -3202,101 +3044,71 @@
       btn.setAttribute("aria-label", show ? "Ocultar senha" : "Mostrar senha");
     });
   });
-  $("#lockNewPassword").addEventListener("input", function(){
-    var v = this.value;
-    var hint = $("#lockStrength");
-    if(!v){ hint.textContent = ""; return; }
-    var variety = (/[a-z]/.test(v) ? 1 : 0) + (/[A-Z]/.test(v) ? 1 : 0) +
-      (/\d/.test(v) ? 1 : 0) + (/[^A-Za-z0-9]/.test(v) ? 1 : 0);
-    if(v.length < 8) hint.textContent = "Ainda faltam caracteres: use pelo menos 8.";
-    else if(v.length >= 12 && variety >= 3) hint.textContent = "Senha forte. Guarde bem: ela não pode ser recuperada por e-mail.";
-    else if(variety >= 2) hint.textContent = "Boa senha. Misturar letras, números e símbolos deixa ainda melhor.";
-    else hint.textContent = "Senha válida, mas misturar letras, números e símbolos deixa mais forte.";
+  $("#showAdminSetup").addEventListener("click", function(){
+    $("#adminLockUnlockForm").hidden = true;
+    $("#adminSetupForm").hidden = false;
+    $("#adminLockTitle").textContent = "Ativar Admin do proprietário";
+    $("#setupCode").focus();
   });
-  $("#adminLockCreateForm").addEventListener("submit", function(ev){
+  $("#adminSetupForm").addEventListener("submit", function(ev){
     ev.preventDefault();
-    if(!cryptoAvailable()){ setFormError("lockCreateError", cryptoUnavailableMessage()); return; }
     var password = $("#lockNewPassword").value;
     var error = validateNewAdminPassword(password, $("#lockConfirmPassword").value);
-    if(error){
-      setFormError("lockCreateError", error);
-      shakeLockBox();
-      (password.length < 8 ? $("#lockNewPassword") : $("#lockConfirmPassword")).focus();
-      return;
-    }
+    if(!$("#setupCode").value) error = "Informe o código de ativação cadastrado no Supabase.";
+    if(error){ setFormError("lockCreateError", error); shakeLockBox(); return; }
     var submit = $("#lockCreateSubmit");
-    submit.disabled = true;
-    submit.textContent = "Criando senha…";
-    createAdminLockRecord(password).then(function(){
-      adminUnlocked = true;
-      enterAdminFromLock("Senha do Admin criada neste navegador.");
+    submit.disabled = true; submit.textContent = "Ativando…";
+    adminApi({action:"setup", setupCode:$("#setupCode").value, password:password}).then(function(result){
+      if(result && result.ok && result.token){
+        setAdminToken(result.token);
+        enterAdminFromLock("Admin ativado. Agora só a sua senha abre o painel.");
+        return;
+      }
+      submit.disabled = false; submit.textContent = "Ativar e entrar no Admin"; shakeLockBox();
+      setFormError("lockCreateError",
+        result && result.error === "setup_unavailable" ? "Falta cadastrar NBPLAY_ADMIN_SETUP_CODE nas Secrets do Supabase." :
+        result && result.error === "already_configured" ? "O Admin já foi ativado. Feche e entre com a senha do proprietário." :
+        result && result.error === "rate_limited" ? "Muitas tentativas. Aguarde 15 minutos e tente de novo." :
+        "Código de ativação incorreto. Confira o valor salvo no Supabase.");
     }).catch(function(){
-      submit.disabled = false;
-      submit.textContent = "Criar senha e abrir Admin";
-      setFormError("lockCreateError", "Não foi possível criar a senha neste navegador. Tente de novo em um navegador atualizado.");
+      submit.disabled = false; submit.textContent = "Ativar e entrar no Admin";
+      setFormError("lockCreateError", "Não foi possível falar com o servidor. Confira a internet e tente de novo.");
     });
-  });
-  $("#lockPassword").addEventListener("input", function(){
-    if(lockWaitRemainingMs() <= 0 && cryptoAvailable()) updateUnlockWait();
   });
   $("#adminLockUnlockForm").addEventListener("submit", function(ev){
     ev.preventDefault();
-    if(lockWaitRemainingMs() > 0){ updateUnlockWait(); return; }
-    if(!cryptoAvailable()){ setFormError("lockUnlockError", cryptoUnavailableMessage()); return; }
-    var input = $("#lockPassword");
-    var password = input.value;
-    if(!password){
-      setFormError("lockUnlockError", "Digite a senha do Admin para continuar.");
-      input.focus();
-      return;
-    }
+    var password = $("#lockPassword").value;
+    if(!password){ setFormError("lockUnlockError", "Digite a senha do Admin para continuar."); return; }
     var submit = $("#lockUnlockSubmit");
-    submit.disabled = true;
-    submit.textContent = "Verificando…";
-    verifyAdminPassword(password).then(function(ok){
-      var rec = loadAdminLock();
-      if(ok){
-        if(rec){ rec.fails = 0; rec.lockUntil = 0; saveAdminLock(rec); }
-        adminUnlocked = true;
-        enterAdminFromLock("Admin desbloqueado nesta sessão.");
+    submit.disabled = true; submit.textContent = "Verificando no servidor…";
+    adminApi({action:"login", password:password}).then(function(result){
+      if(result && result.ok && result.token){
+        setAdminToken(result.token);
+        enterAdminFromLock("Admin aberto com segurança.");
         return;
       }
-      if(rec){
-        rec.fails = (rec.fails || 0) + 1;
-        if(rec.fails >= 3){
-          var waitSecs = Math.min(30, 5 * Math.pow(2, rec.fails - 3));
-          rec.lockUntil = Date.now() + waitSecs * 1000;
-        }
-        saveAdminLock(rec);
-      }
-      submit.disabled = false;
-      submit.removeAttribute("aria-disabled");
-      submit.textContent = "Desbloquear Admin";
-      shakeLockBox();
-      if(lockWaitRemainingMs() > 0){
-        updateUnlockWait();
-      }else{
-        setFormError("lockUnlockError", "Senha incorreta. Confira e tente de novo.");
-      }
-      input.select();
-      input.focus();
+      submit.disabled = false; submit.textContent = "Entrar no Admin"; shakeLockBox();
+      setFormError("lockUnlockError",
+        result && result.error === "rate_limited" ? "Muitas tentativas incorretas. Aguarde 15 minutos e tente de novo." :
+        result && result.error === "setup_required" ? "O Admin ainda não foi ativado pelo proprietário." :
+        "Senha incorreta. Confira e tente de novo.");
+      $("#lockPassword").select();
     }).catch(function(){
-      submit.disabled = false;
-      submit.textContent = "Desbloquear Admin";
-      setFormError("lockUnlockError", "Não foi possível verificar a senha neste navegador. Tente de novo em um navegador atualizado.");
+      submit.disabled = false; submit.textContent = "Entrar no Admin";
+      setFormError("lockUnlockError", "Não foi possível falar com o servidor. Confira a internet e tente de novo.");
     });
   });
   $("#adminLockNow").addEventListener("click", function(){
-    if(!adminGuard()) return;
-    adminUnlocked = false;
+    var token = adminToken;
+    setAdminToken("");
     resetPasswordFields($("#adminModal"));
     closeModal("#adminModal");
-    toast("Admin bloqueado. A senha será pedida na próxima abertura.");
+    if(token) adminApi({action:"logout", token:token}).catch(function(){});
+    toast("Você saiu do Admin. A senha será pedida na próxima abertura.");
   });
   $("#adminChangePasswordForm").addEventListener("submit", function(ev){
     ev.preventDefault();
     if(!adminGuard()) return;
-    if(!cryptoAvailable()){ setFormError("changePasswordError", cryptoUnavailableMessage()); return; }
     var current = $("#changeCurrentPassword").value;
     var next = $("#changeNewPassword").value;
     var error = validateNewAdminPassword(next, $("#changeConfirmPassword").value);
@@ -3304,85 +3116,21 @@
     else if(!error && next === current) error = "A nova senha precisa ser diferente da atual.";
     if(error){ setFormError("changePasswordError", error); return; }
     var submit = $("#changePasswordSubmit");
-    submit.disabled = true;
-    submit.textContent = "Trocando…";
-    verifyAdminPassword(current).then(function(ok){
-      if(!ok){
-        submit.disabled = false;
-        submit.textContent = "Trocar senha";
-        setFormError("changePasswordError", "Senha atual incorreta. A senha não foi alterada.");
-        $("#changeCurrentPassword").select();
-        $("#changeCurrentPassword").focus();
-        return null;
-      }
-      return createAdminLockRecord(next);
-    }).then(function(rec){
-      if(!rec) return;
-      submit.disabled = false;
-      submit.textContent = "Trocar senha";
-      renderAdminSecurity();
-      toast("Senha do Admin trocada neste navegador.");
-    }).catch(function(){
-      submit.disabled = false;
-      submit.textContent = "Trocar senha";
-      setFormError("changePasswordError", "Não foi possível trocar a senha neste navegador. Tente de novo.");
-    });
-  });
-  $("#adminRemoveLockForm").addEventListener("submit", function(ev){
-    ev.preventDefault();
-    if(!adminGuard()) return;
-    if(!cryptoAvailable()){ setFormError("removeLockError", cryptoUnavailableMessage()); return; }
-    var current = $("#removeCurrentPassword").value;
-    if(!current){ setFormError("removeLockError", "Digite a senha atual para remover a trava."); return; }
-    if(!$("#removeLockConfirm").checked){
-      setFormError("removeLockError", "Marque a confirmação para remover a trava.");
-      $("#removeLockConfirm").focus();
-      return;
-    }
-    var submit = $("#removeLockSubmit");
-    submit.disabled = true;
-    submit.textContent = "Removendo…";
-    verifyAdminPassword(current).then(function(ok){
-      submit.disabled = false;
-      submit.textContent = "Remover trava deste navegador";
-      if(!ok){
-        setFormError("removeLockError", "Senha atual incorreta. A trava continua ativa.");
-        $("#removeCurrentPassword").select();
-        $("#removeCurrentPassword").focus();
+    submit.disabled = true; submit.textContent = "Trocando no servidor…";
+    adminApi({action:"change_password", token:adminToken, currentPassword:current, newPassword:next}).then(function(result){
+      submit.disabled = false; submit.textContent = "Trocar senha";
+      if(result && result.ok && result.token){
+        setAdminToken(result.token);
+        renderAdminSecurity();
+        toast("Senha do Admin trocada. Use a nova senha nos próximos acessos.");
         return;
       }
-      try{
-        localStorage.removeItem(ADMIN_LOCK_KEY);
-        localStorage.setItem(ADMIN_LOCK_STATE_KEY, "removed");
-      }catch(e){}
-      adminUnlocked = true;
-      renderAdminSecurity();
-      toast("Trava removida deste navegador.");
+      setFormError("changePasswordError",
+        result && result.error === "invalid_password" ? "Senha atual incorreta. A senha não foi alterada." :
+        "Não foi possível trocar a senha. Confira e tente de novo.");
     }).catch(function(){
-      submit.disabled = false;
-      submit.textContent = "Remover trava deste navegador";
-      setFormError("removeLockError", "Não foi possível verificar a senha neste navegador. Tente de novo.");
-    });
-  });
-  $("#adminCreateLockForm").addEventListener("submit", function(ev){
-    ev.preventDefault();
-    if(!cryptoAvailable()){ setFormError("inlineCreateError", cryptoUnavailableMessage()); return; }
-    var password = $("#inlineNewPassword").value;
-    var error = validateNewAdminPassword(password, $("#inlineConfirmPassword").value);
-    if(error){ setFormError("inlineCreateError", error); return; }
-    var submit = $("#inlineCreateSubmit");
-    submit.disabled = true;
-    submit.textContent = "Ativando…";
-    createAdminLockRecord(password).then(function(){
-      adminUnlocked = true;
-      submit.disabled = false;
-      submit.textContent = "Ativar trava com esta senha";
-      renderAdminSecurity();
-      toast("Trava do Admin ativada neste navegador.");
-    }).catch(function(){
-      submit.disabled = false;
-      submit.textContent = "Ativar trava com esta senha";
-      setFormError("inlineCreateError", "Não foi possível criar a senha neste navegador. Tente de novo.");
+      submit.disabled = false; submit.textContent = "Trocar senha";
+      setFormError("changePasswordError", "Não foi possível falar com o servidor. Confira a internet e tente de novo.");
     });
   });
 
@@ -3414,9 +3162,15 @@
     if(!adminGuard()) return;
     var cfg = collectAdmin();
     if(!cfg.items.length){ toast("Cadastre pelo menos um serviço antes de salvar."); return; }
-    applyConfig(cfg, "Alterações salvas neste navegador.");
-    adminDraft = clone(config);
-    renderAdminItems();
+    var btn = $("#adminSave");
+    btn.disabled = true; btn.textContent = "Salvando no servidor…";
+    saveConfigToServer(cfg).then(function(saved){
+      applyConfig(saved, "Alterações salvas e publicadas para os visitantes.");
+      adminDraft = clone(config);
+      fillAdminChrome(); renderAdminItems();
+    }).catch(function(){
+      toast("Não foi possível salvar no servidor. Confira a internet e entre novamente se a sessão expirou.");
+    }).then(function(){ btn.disabled = false; btn.textContent = "Salvar alterações"; });
   });
   $("#adminExport").addEventListener("click", function(){
     if(!adminGuard()) return;
@@ -3440,10 +3194,11 @@
     try{
       var cfg = sanitizeConfig(JSON.parse(text));
       if(!cfg || !cfg.items.length) throw new Error("invalid");
-      applyConfig(cfg, "Configuração importada e aplicada.");
-      adminDraft = clone(config);
-      fillAdminChrome();
-      renderAdminItems();
+      saveConfigToServer(cfg).then(function(saved){
+        applyConfig(saved, "Configuração importada, salva e publicada.");
+        adminDraft = clone(config);
+        fillAdminChrome(); renderAdminItems();
+      }).catch(function(){ toast("Não foi possível salvar a importação no servidor."); });
     }catch(e){
       toast("JSON inválido. Confira o conteúdo e tente de novo.");
     }
@@ -3483,7 +3238,7 @@
     if(!restoreArmed){
       restoreArmed = true;
       this.textContent = "Clique de novo para restaurar";
-      toast("Isso volta ao catálogo padrão e apaga suas alterações locais.");
+      toast("Isso volta ao catálogo padrão publicado para os visitantes.");
       setTimeout(function(){
         restoreArmed = false;
         $("#adminRestore").textContent = "Restaurar padrão";
@@ -3492,10 +3247,11 @@
     }
     restoreArmed = false;
     this.textContent = "Restaurar padrão";
-    applyConfig(clone(DEFAULT_CONFIG), "Configuração padrão restaurada.");
-    adminDraft = clone(config);
-    fillAdminChrome();
-    renderAdminItems();
+    saveConfigToServer(clone(DEFAULT_CONFIG)).then(function(saved){
+      applyConfig(saved, "Configuração padrão restaurada e publicada.");
+      adminDraft = clone(config);
+      fillAdminChrome(); renderAdminItems();
+    }).catch(function(){ toast("Não foi possível restaurar no servidor."); });
   });
 
   /* ---------- Parceiro / Revendedor ---------- */
@@ -3755,6 +3511,7 @@
   renderPlans();
   renderCatalog();
   renderCart();
+  loadConfigFromServer();
 
   /* Barra de planos no celular: aparece só depois do hero, sem cobrir a
      chamada inicial. Scroll com throttle via requestAnimationFrame e
